@@ -1,0 +1,21 @@
+name: PANDA.pvp
+main: com.pandamc.pvp.PandaPvP
+version: 1.0.0
+api-version: '1.21.11'
+author: PANDA MC
+description: "PANDA.pvp: Spear Duel and Mace Duel - 1v1 practice with queue, arenas and kit editor"
+commands:
+  duel:
+    description: Open the Duel selector
+    usage: /duel
+  practice:
+    description: PANDA.pvp main command
+    usage: /practice [info|kit edit|stats|leave|set player <1|2> [arena]|arenas|reload]
+    aliases: [pr]
+permissions:
+  pandapvp.use:
+    description: Use /duel and /practice
+    default: true
+  pandapvp.admin:
+    description: Set arenas, reload, bypass the lobby inventory protection
+    default: op
