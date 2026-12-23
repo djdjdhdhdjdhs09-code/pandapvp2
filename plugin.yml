@@ -1,7 +1,7 @@
 name: PANDA.pvp
 main: com.pandamc.pvp.PandaPvP
 version: 1.0.0
-api-version: '1.21.11'
+api-version: '1.21'
 author: PANDA MC
 description: "PANDA.pvp: Spear Duel and Mace Duel - 1v1 practice with queue, arenas and kit editor"
 commands:
