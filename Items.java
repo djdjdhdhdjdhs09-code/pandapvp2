@@ -33,7 +33,7 @@ final class Items {
         return Math.max(0, Math.min(8, pl.getConfig().getInt("lobby-items." + id + ".slot", id.equals("kit") ? 8 : 0)));
     }
 
-    /** "duel", "kit", "leave" or null. */
+    /** "duel", "ffa", "kit", "leave" or null. */
     String tag(ItemStack it) {
         if (it == null || !it.hasItemMeta()) return null;
         return it.getItemMeta().getPersistentDataContainer().get(key, PersistentDataType.STRING);
@@ -51,22 +51,23 @@ final class Items {
         removeLobby(p);
         PlayerInventory inv = p.getInventory();
         inv.setItem(slot("duel"), build("duel"));
+        inv.setItem(slot("ffa"), build("ffa"));
         inv.setItem(slot("kit"), build("kit"));
     }
 
-    /** While searching the BARRIER replaces the diamond. */
+    /** While searching the LEAVE QUEUE item (slot 8) replaces the book. */
     void giveQueue(Player p) {
         removeLobby(p);
         PlayerInventory inv = p.getInventory();
+        inv.setItem(slot("duel"), build("duel"));
         inv.setItem(slot("leave"), build("leave"));
-        inv.setItem(slot("kit"), build("kit"));
     }
 
     /** Put back what is missing (never touches other items). */
     void ensure(Player p, boolean queued) {
         PlayerInventory inv = p.getInventory();
-        String first = queued ? "leave" : "duel";
-        boolean ok = first.equals(tag(inv.getItem(slot(first)))) && "kit".equals(tag(inv.getItem(slot("kit"))));
+        String second = queued ? "leave" : "kit";
+        boolean ok = "duel".equals(tag(inv.getItem(slot("duel")))) && second.equals(tag(inv.getItem(slot(second))));
         if (ok) return;
         if (queued) giveQueue(p);
         else giveLobby(p);
