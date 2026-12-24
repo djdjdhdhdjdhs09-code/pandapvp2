@@ -1,5 +1,5 @@
 # ╔══════════════════════════════════════════════╗
-# ║  PANDA.pvp  -  Spear Duel / Mace Duel (1v1)  ║
+# ║  PANDA.pvp  -  SPEAR MACE  (Duel 1v1 + FFA)  ║
 # ╚══════════════════════════════════════════════╝
 # Colors use & codes. Messages are in messages.yml, kits in kits.yml, arenas in arenas.yml.
 
@@ -12,6 +12,11 @@ end-delay-ticks: 60       # how long the winner stays in the arena before everyb
 queue-capacity: 10        # only used for the "Queue Load" percentage in the GUI
 gui-refresh-ticks: 20     # how often an open /duel menu updates
 
+ffa:
+  max-players: 30          # FFA capacity
+  radius: 40               # blocks around the FFA spawn players cannot leave (0 = off)
+  respawn-delay-ticks: 40  # time as spectator after a death (0 = instant)
+
 # Players that are not in a match cannot walk closer than this to a running match (0 = off).
 arena-barrier-radius: 25
 
@@ -19,18 +24,39 @@ arena-barrier-radius: 25
 match-allowed-commands:
   - practice
   - pr
+  - ffa
 
 gui:
-  duel-title: "&8&lPANDA &c&lPVP &8┃ &fDUEL SELECTOR"
-  kit-select-title: "&8&lPANDA &c&lPVP &8┃ &fKIT EDITOR"
-  kit-editor-title: "&8&lPANDA &c&lPVP &8┃ &fEDIT %mode% KIT"
+  duel-title: "Duel GUI"
+  ffa-title: "FFA GUI"
+  kit-select-title: "GameModes | Kit Editor"
+  kit-editor-title: "Kit Editor"
+  # %queue% = players waiting, %fighting% = players fighting, %players% = players in FFA
+  duel-lore:
+    - "&7Description"
+    - ""
+    - "&6Information:"
+    - "&fClick to queue for Spear Mace"
+    - ""
+    - "&d★ &fIn Queue: %queue%"
+    - "&d★ &fIn Fight: %fighting%"
+    - ""
+    - "&e➥ &e&l&nCLICK&r &fto Queue"
+  ffa-lore:
+    - ""
+    - "&b| &7Type: &7Mixed Airborne Meta"
+    - "&b| &7Status: &aOnline"
+    - ""
+    - "&b➥ &fPlayers: %players%"
+    - ""
+    - "&b» &fDominate with custom weapons!"
   kit-select-lore:
     - "&7Customize your &f%mode% &7kit."
     - "&eClick to edit!"
   buttons:
     save:
       material: EMERALD
-      name: "&a&l✔ SAVE KIT"
+      name: "&a&lSAVE KIT"
       lore:
         - "&7Save this layout for your duels."
     reset:
@@ -41,7 +67,7 @@ gui:
         - "&7(Press SAVE to keep it.)"
     cancel:
       material: BARRIER
-      name: "&c&l✖ CANCEL"
+      name: "&c&lCANCEL"
       lore:
         - "&7Discard your changes and close."
 
@@ -49,73 +75,40 @@ lobby-items:
   duel:
     material: DIAMOND
     slot: 0
-    name: "&b&l⚔ DUEL SELECTOR"
+    name: "&b&lDUEL SELECTOR"
     lore:
       - "&7Click to open the PvP Duel menu."
       - "&bChoose your preferred fighting mode."
+  ffa:
+    material: NETHER_STAR
+    slot: 4
+    name: "&b&lFREE FOR ALL"
+    lore:
+      - "&7Click to open the FFA menu."
+      - "&bEverybody fights everybody."
   kit:
     material: BOOK
     slot: 8
-    name: "&e&l✎ KIT EDITOR"
+    name: "&e&lKIT EDITOR"
     lore:
       - "&7Customize your PvP inventory."
       - "&eClick to edit your practice kit."
   leave:
     material: BARRIER
-    slot: 0
-    name: "&c&l✖ LEAVE QUEUE"
+    slot: 8
+    name: "&c&lLEAVE QUEUE"
     lore:
-      - "&7Click to leave the matchmaking queue."
-      - "&cYou will stop searching for an opponent."
+      - "&7Click to leave the queue."
+      - "&cCancel matchmaking."
 
-# Every mode has its own queue. icon: "A|B" = first material that exists on your server.
+# The only game mode. icon: "A|B" = first material that exists on your server.
 modes:
-  spear:
-    short-name: "SPEAR"
-    display-name: "&c&l⚔ SPEAR DUEL"
-    icon: "NETHERITE_SPEAR|DIAMOND_SPEAR|IRON_SPEAR|TRIDENT|NETHERITE_SWORD"
-    slot: 11
-    lore:
-      - "&8&m---------------------------"
-      - "&c&lSPEAR PRACTICE"
-      - "&7Test your skills against"
-      - "&7another player in a 1v1 battle."
-      - ""
-      - "&fMode: &c1 VS 1"
-      - "&fPlayers Waiting: &a%waiting%"
-      - "&fPlayers Fighting: &c%playing%"
-      - "&fQueue Status: &e%status%"
-      - "&fAvailability: &a%availability%"
-      - "&fFree Arenas: &a%arenas%"
-      - "&fActive Matches: &c%matches%"
-      - "&fQueue Load: &e%percent%% &8(max %capacity%)"
-      - ""
-      - "&7Find an opponent automatically."
-      - "&eClick to join the queue!"
-      - "&8&m---------------------------"
-  mace:
-    short-name: "MACE"
-    display-name: "&6&l⚒ MACE DUEL"
-    icon: "MACE"
-    slot: 15
-    lore:
-      - "&8&m---------------------------"
-      - "&6&lMACE PRACTICE"
-      - "&7Challenge another player"
-      - "&7in an exciting Mace battle."
-      - ""
-      - "&fMode: &61 VS 1"
-      - "&fPlayers Waiting: &a%waiting%"
-      - "&fPlayers Fighting: &c%playing%"
-      - "&fQueue Status: &e%status%"
-      - "&fAvailability: &a%availability%"
-      - "&fFree Arenas: &a%arenas%"
-      - "&fActive Matches: &c%matches%"
-      - "&fQueue Load: &e%percent%% &8(max %capacity%)"
-      - ""
-      - "&7Find an opponent automatically."
-      - "&eClick to join the queue!"
-      - "&8&m---------------------------"
+  spear_mace:
+    short-name: "SPEAR MACE"
+    display-name: "&d&lSPEAR MACE"
+    ffa-display-name: "&b&lSPEAR MACE FFA"
+    icon: "GOLDEN_SPEAR|NETHERITE_SPEAR|DIAMOND_SPEAR|IRON_SPEAR|TRIDENT|MACE"
+    slot: 31          # 45-slot menu, bottom middle
 
 # Sound keys (namespaced). Empty = silent.
 sounds:
