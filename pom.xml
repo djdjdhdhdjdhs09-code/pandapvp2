@@ -23,6 +23,7 @@
   </dependencies>
   <build>
     <finalName>PANDA.pvp</finalName>
+    <!-- Flat layout: all files are in the root of the repository (easy to upload from a phone). -->
     <sourceDirectory>${project.basedir}</sourceDirectory>
     <resources>
       <resource>
@@ -34,6 +35,7 @@
           <include>kits.yml</include>
           <include>arenas.yml</include>
           <include>players.yml</include>
+          <include>scoreboard.yml</include>
         </includes>
       </resource>
     </resources>
