@@ -26,6 +26,7 @@ final class Game {
     private final Map<String, Arena> arenas = new LinkedHashMap<>();
     private final Set<Match> active = new LinkedHashSet<>();
     private final Store arenaStore;
+    private final Store recovery;
     private Arena.Pos lobby;
 
     Game(PandaPvP pl) {
@@ -39,6 +40,7 @@ final class Game {
         ConfigurationSection s = pl.getConfig().getConfigurationSection("modes");
         if (s != null) for (String id : s.getKeys(false)) queues.computeIfAbsent(id, k -> new LinkedHashSet<>());
         lobby = readPos(arenaStore.y.getConfigurationSection("lobby"));
+        ConfigurationSection as = arenaStore.y.getConfigurationSection("arenas");
         if (as == null) return;
         for (String id : as.getKeys(false)) {
             Arena a = arenas.computeIfAbsent(id, Arena::new);
@@ -53,7 +55,8 @@ final class Game {
                 (float) s.getDouble("yaw"), (float) s.getDouble("pitch"));
     }
 
-        Location lobbyLoc() {
+    /** The "death / end of match" point set with /practice set lobby (null = not set). */
+    Location lobbyLoc() {
         return lobby == null ? null : lobby.toLoc();
     }
 
@@ -67,6 +70,11 @@ final class Game {
         arenaStore.y.set("lobby.pitch", (double) lobby.pitch());
         arenaStore.save();
     }
+
+    Store recovery() {
+        return recovery;
+    }
+
     Store arenaStore() {
         return arenaStore;
     }
@@ -384,7 +392,7 @@ final class Game {
         PlayerState st = m.saved.get(id);
         if (st == null || !m.restored.add(id)) return;
         Runnable r = () -> {
-            st.restore(p, lobbyLoc());
+            st.restore(p, lobbyLoc());   // lobby point if set, else the old location
             recovery.y.set(id.toString(), null);
             recovery.save();
             if (inWorld(p)) pl.items.giveLobby(p);
