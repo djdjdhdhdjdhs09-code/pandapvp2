@@ -93,7 +93,10 @@ final class Listeners implements Listener {
 
     @EventHandler
     public void onRespawn(PlayerRespawnEvent e) {
-        Player p = e.getPlayer();
+        Location lobby = g().lobbyLoc();
+        if (lobby != null && g().inWorld(p) && g().matchOf(p.getUniqueId()) == null && !pl.ffa.has(p.getUniqueId())) {
+            e.setRespawnLocation(lobby);
+        }
         Bukkit.getScheduler().runTaskLater(pl, () -> {
             if (p.isOnline() && g().inWorld(p) && g().matchOf(p.getUniqueId()) == null && !pl.ffa.has(p.getUniqueId())) pl.items.ensure(p, g().isQueued(p.getUniqueId()));
         }, 10L);
