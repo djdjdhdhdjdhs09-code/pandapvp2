@@ -26,7 +26,7 @@ final class Game {
     private final Map<String, Arena> arenas = new LinkedHashMap<>();
     private final Set<Match> active = new LinkedHashSet<>();
     private final Store arenaStore;
-    private final Store recovery;
+    private Arena.Pos lobby;
 
     Game(PandaPvP pl) {
         this.pl = pl;
