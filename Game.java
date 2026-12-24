@@ -374,7 +374,7 @@ final class Game {
         PlayerState st = m.saved.get(id);
         if (st == null || !m.restored.add(id)) return;
         Runnable r = () -> {
-            st.restore(p);
+            st.restore(p, lobbyLoc());
             recovery.y.set(id.toString(), null);
             recovery.save();
             if (inWorld(p)) pl.items.giveLobby(p);
