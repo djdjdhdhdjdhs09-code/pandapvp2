@@ -1,0 +1,22 @@
+# Sidebar. & color codes. Set enabled: false if another plugin (TAB, ...) must keep control of the scoreboard.
+enabled: true
+update-ticks: 20
+duel:
+  title: "&c&lPANDA PVP"
+  lines:
+    - "&8&m-----------------"
+    - "&fMode: &cSPEAR MACE"
+    - "&fOpponent: &e%opponent%"
+    - "&fStatus: %status%"
+    - "&fTime: &a%time%"
+    - "&8&m-----------------&r"
+ffa:
+  title: "&c&lPANDA PVP"
+  lines:
+    - "&8&m-----------------"
+    - "&fMode: &cFFA"
+    - "&fPlayers: &a%players%"
+    - "&fKills: &a%kills%"
+    - "&fDeaths: &c%deaths%"
+    - "&fK/D: &e%kd%"
+    - "&8&m-----------------&r"
