@@ -143,7 +143,11 @@ public final class PandaPvP extends JavaPlugin implements TabExecutor {
             cfg.send(p, "no-permission");
             return;
         }
-        if (a.length >= 3 && a[1].equalsIgnoreCase("ffa")) {
+        if (a.length >= 2 && a[1].equalsIgnoreCase("lobby")) {
+            game.setLobby(p.getLocation());
+            cfg.send(p, "lobby-set");
+            return;
+        }
             String which = a[2].toLowerCase();
             if (!which.equals("spawn") && !which.equals("exit")) {
                 cfg.send(p, "usage-set");
