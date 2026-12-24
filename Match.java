@@ -18,6 +18,7 @@ final class Match {
     final UUID b;
     Phase phase = Phase.COUNTDOWN;
     BukkitTask task;
+    long activeSince;
     final Map<UUID, PlayerState> saved = new HashMap<>();
     final Set<UUID> restored = new HashSet<>();
 
