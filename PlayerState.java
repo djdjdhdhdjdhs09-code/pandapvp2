@@ -58,7 +58,12 @@ final class PlayerState {
 
     /** Teleport first (a world change may swap inventories in other plugins), then put everything back. */
     void restore(Player p) {
-        Location l = location();
+        restore(p, null);
+    }
+
+    /** Same, but go to "target" (the lobby point) instead of the saved location when it is not null. */
+    void restore(Player p, Location target) {
+        Location l = target != null ? target : location();
         if (l != null) p.teleport(l);
         for (PotionEffect e : new ArrayList<>(p.getActivePotionEffects())) p.removePotionEffect(e.getType());
         PlayerInventory inv = p.getInventory();
