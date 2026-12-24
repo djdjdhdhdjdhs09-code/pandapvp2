@@ -8,7 +8,7 @@ world: "spawn_practice"
 
 countdown: 5              # seconds before a match starts (nobody can move or fight)
 match-duration: 300       # seconds, 0 = no time limit (a timeout is a draw)
-end-delay-ticks: 60       # how long the winner stays in the arena before everybody is restored
+end-delay-ticks: 0        # 0 = everybody goes to the lobby at once when a duel ends (60 = wait 3 seconds)
 queue-capacity: 10        # only used for the "Queue Load" percentage in the GUI
 gui-refresh-ticks: 20     # how often an open /duel menu updates
 
