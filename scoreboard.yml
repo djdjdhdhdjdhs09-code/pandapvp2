@@ -1,22 +1,70 @@
-# Sidebar. & color codes. Set enabled: false if another plugin (TAB, ...) must keep control of the scoreboard.
+# PANDA.pvp sidebars: LOBBY (practice world), DUEL (in a match), FFA.
+# & color codes. Set enabled: false if another plugin (TAB, ...) must keep control of the scoreboard.
+# update-ticks needs a server restart to change (5 = 4 updates per second, smooth animation).
 enabled: true
-update-ticks: 20
+update-ticks: 5
+server-ip: "panda.mcpc.ink"
+
+# Animated title: a gradient from "from" to "to" with a white shine that moves over the letters.
+title:
+  text: "PANDA PVP"
+  from: "#ff3d6e"
+  to: "#ffb347"
+  shine: true
+
+# Placeholders: %player% %ping% %online% %ip% %wins% %losses% %dkd% %queue% %fighting% %ffa%
+#               %opponent% %opponent_ping% %status% %time% %mode%
+#               %kills% %deaths% %kd%  (duel stats in lobby/duel, FFA stats in the ffa board)
+#               %fkills% %fdeaths% %fkd% (always FFA stats)
+# Maximum 15 lines per board.
+
+lobby:
+  enabled: true
+  lines:
+    - "&8&m                          "
+    - "&c&l\u2694 &f&lPLAYER"
+    - " &8\u2503 &7Name&8: &b%player%"
+    - " &8\u2503 &7Ping&8: &a%ping%ms"
+    - ""
+    - "&c&l\u2620 &f&lDUEL STATS"
+    - " &8\u2503 &7Wins&8: &a%wins% &8\u2022 &7Losses&8: &c%losses%"
+    - " &8\u2503 &7K/D&8: &e%dkd%"
+    - ""
+    - "&c&l\u26a1 &f&lSERVER"
+    - " &8\u2503 &7Online&8: &a%online%"
+    - " &8\u2503 &7Queue&8: &e%queue% &8\u2022 &7Fighting&8: &c%fighting%"
+    - " &8\u2503 &7FFA&8: &d%ffa% &7playing"
+    - ""
+    - "&e%ip%"
+
 duel:
-  title: "&c&lPANDA PVP"
   lines:
-    - "&8&m-----------------"
-    - "&fMode: &cSPEAR MACE"
-    - "&fOpponent: &e%opponent%"
-    - "&fStatus: %status%"
-    - "&fTime: &a%time%"
-    - "&8&m-----------------&r"
+    - "&8&m                          "
+    - "&c&l\u2694 &f&l%mode%"
+    - ""
+    - "&c&l\u2620 &f&lOPPONENT"
+    - " &8\u2503 &7Name&8: &e%opponent%"
+    - " &8\u2503 &7Ping&8: &a%opponent_ping%ms"
+    - ""
+    - "&c&l\u23f1 &f&lMATCH"
+    - " &8\u2503 &7Status&8: %status%"
+    - " &8\u2503 &7Time&8: &a%time%"
+    - " &8\u2503 &7Your ping&8: &a%ping%ms"
+    - ""
+    - "&e%ip%"
+
 ffa:
-  title: "&c&lPANDA PVP"
   lines:
-    - "&8&m-----------------"
-    - "&fMode: &cFFA"
-    - "&fPlayers: &a%players%"
-    - "&fKills: &a%kills%"
-    - "&fDeaths: &c%deaths%"
-    - "&fK/D: &e%kd%"
-    - "&8&m-----------------&r"
+    - "&8&m                          "
+    - "&c&l\u2694 &f&lFREE FOR ALL"
+    - ""
+    - "&c&l\u2620 &f&lYOUR STATS"
+    - " &8\u2503 &7Kills&8: &a%kills%"
+    - " &8\u2503 &7Deaths&8: &c%deaths%"
+    - " &8\u2503 &7K/D&8: &e%kd%"
+    - ""
+    - "&c&l\u26a1 &f&lARENA"
+    - " &8\u2503 &7Players&8: &d%players%"
+    - " &8\u2503 &7Ping&8: &a%ping%ms"
+    - ""
+    - "&e%ip%"
