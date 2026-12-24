@@ -1,26 +1,16 @@
-# Default kits. slots: helmet, chestplate, leggings, boots, offhand and 0-35 (0-8 = hotbar).
+# The SPEAR MACE kit. slots: helmet, chestplate, leggings, boots, offhand and 0-35 (0-8 = hotbar).
 # Format:  MATERIAL:AMOUNT:enchantment=level,enchantment=level,unbreakable
 # "A|B" = first material that exists on your server. Unknown names are skipped (see console).
 kits:
-  spear:
+  spear_mace:
     slots:
       helmet: "NETHERITE_HELMET:1:protection=4,unbreaking=3"
       chestplate: "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3"
       leggings: "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3"
       boots: "NETHERITE_BOOTS:1:protection=4,unbreaking=3,feather_falling=4"
-      offhand: "SHIELD:1:unbreakable"
       "0": "NETHERITE_SPEAR|DIAMOND_SPEAR|IRON_SPEAR|TRIDENT|NETHERITE_SWORD:1:unbreakable"
-      "1": "GOLDEN_APPLE:8"
-      "2": "ENDER_PEARL:4"
-      "3": "COOKED_BEEF:16"
-  mace:
-    slots:
-      helmet: "NETHERITE_HELMET:1:protection=4,unbreaking=3"
-      chestplate: "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3"
-      leggings: "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3"
-      boots: "NETHERITE_BOOTS:1:protection=4,unbreaking=3,feather_falling=4"
-      "0": "MACE:1:density=5,unbreakable"
-      "1": "WIND_CHARGE:64"
-      "2": "GOLDEN_APPLE:8"
-      "3": "ENDER_PEARL:4"
-      "4": "COOKED_BEEF:16"
+      "1": "MACE:1:density=5,unbreakable"
+      "2": "WIND_CHARGE:64"
+      "3": "GOLDEN_APPLE:8"
+      "4": "ENDER_PEARL:4"
+      "5": "COOKED_BEEF:16"
