@@ -132,15 +132,23 @@ final class Ffa {
 
     /** Leave and get the old inventory and location back. */
     void leave(Player p, boolean message) {
+        leave(p, message, false);
+    }
+
+    /** toLobby = go to the /practice set lobby point (if set) instead of the old location. */
+    void leave(Player p, boolean message, boolean toLobby) {
         UUID id = p.getUniqueId();
         if (!players.remove(id)) return;
         respawning.remove(id);
         lastHitBy.remove(id);
         lastHitAt.remove(id);
         PlayerState st = saved.remove(id);
+        Location lobby = toLobby ? pl.game.lobbyLoc() : null;
         if (st != null) {
-            st.restore(p);
-            if (st.location() == null && exit != null && exit.toLoc() != null) p.teleport(exit.toLoc());
+            st.restore(p, lobby);
+            if (lobby == null && st.location() == null && exit != null && exit.toLoc() != null) p.teleport(exit.toLoc());
+        } else if (lobby != null) {
+            p.teleport(lobby);
         } else if (exit != null && exit.toLoc() != null) {
             p.teleport(exit.toLoc());
         }
@@ -207,6 +215,12 @@ final class Ffa {
             if (o == null) continue;
             if (killer != null) pl.cfg.send(o, "ffa-kill", "%victim%", victim.getName(), "%killer%", killer.getName());
             else pl.cfg.send(o, "ffa-death", "%victim%", victim.getName());
+        }
+        if (pl.game.lobbyLoc() != null) {
+            // lobby point is set: a death in FFA sends the player to the lobby, the PvP kit is gone
+            pl.cfg.title(victim, pl.cfg.first("ffa-died-title"), "");
+            leave(victim, false, true);
+            return;
         }
         respawn(victim);
     }
