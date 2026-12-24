@@ -38,7 +38,7 @@ final class Game {
     void reload() {
         ConfigurationSection s = pl.getConfig().getConfigurationSection("modes");
         if (s != null) for (String id : s.getKeys(false)) queues.computeIfAbsent(id, k -> new LinkedHashSet<>());
-        ConfigurationSection as = arenaStore.y.getConfigurationSection("arenas");
+        lobby = readPos(arenaStore.y.getConfigurationSection("lobby"));
         if (as == null) return;
         for (String id : as.getKeys(false)) {
             Arena a = arenas.computeIfAbsent(id, Arena::new);
