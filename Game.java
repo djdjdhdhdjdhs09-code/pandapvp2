@@ -53,10 +53,20 @@ final class Game {
                 (float) s.getDouble("yaw"), (float) s.getDouble("pitch"));
     }
 
-    Store recovery() {
-        return recovery;
+        Location lobbyLoc() {
+        return lobby == null ? null : lobby.toLoc();
     }
 
+    void setLobby(Location l) {
+        lobby = Arena.Pos.of(l);
+        arenaStore.y.set("lobby.world", lobby.world());
+        arenaStore.y.set("lobby.x", lobby.x());
+        arenaStore.y.set("lobby.y", lobby.y());
+        arenaStore.y.set("lobby.z", lobby.z());
+        arenaStore.y.set("lobby.yaw", (double) lobby.yaw());
+        arenaStore.y.set("lobby.pitch", (double) lobby.pitch());
+        arenaStore.save();
+    }
     Store arenaStore() {
         return arenaStore;
     }
