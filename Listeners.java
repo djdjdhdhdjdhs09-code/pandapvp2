@@ -93,6 +93,8 @@ final class Listeners implements Listener {
 
     @EventHandler
     public void onRespawn(PlayerRespawnEvent e) {
+        Player p = e.getPlayer();
+        // died in the practice world outside a match / FFA: spawn at the lobby point
         Location lobby = g().lobbyLoc();
         if (lobby != null && g().inWorld(p) && g().matchOf(p.getUniqueId()) == null && !pl.ffa.has(p.getUniqueId())) {
             e.setRespawnLocation(lobby);
