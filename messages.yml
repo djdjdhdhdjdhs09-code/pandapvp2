@@ -68,7 +68,8 @@ spawn-saved:
   - "&c&lPANDA PVP"
   - "&aPlayer %n% spawn successfully saved! &8(arena: %arena%)"
 usage: "&c&lPANDA PVP &7Use &f/practice &7or &f/practice kit edit"
-usage-set: "&c&lPANDA PVP &7Use &f/practice set player <1|2> [arena] &7or &f/practice set ffa <spawn|exit>"
+lobby-set: "&c&lPANDA PVP &aLobby point saved! Players go here after a death / end of a match."
+usage-set: "&c&lPANDA PVP &7Use &f/practice set player <1|2> [arena]&7, &f/practice set ffa <spawn|exit> &7or &f/practice set lobby"
 bad-arena-id: "&cArena id: only a-z, 0-9, _ and - (max 32)."
 reloaded: "&c&lPANDA PVP &aConfiguration reloaded."
 practice-info:
