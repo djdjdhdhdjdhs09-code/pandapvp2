@@ -137,7 +137,7 @@ public final class PandaPvP extends JavaPlugin implements TabExecutor {
         return false;
     }
 
-    /** /practice set player <1|2> [arena]   or   /practice set ffa <spawn|exit> */
+    /** /practice set player <1|2> [arena]   or   /practice set ffa <spawn|exit>   or   /practice set lobby */
     private void setCommand(Player p, String[] a) {
         if (!game.isAdmin(p)) {
             cfg.send(p, "no-permission");
@@ -148,6 +148,7 @@ public final class PandaPvP extends JavaPlugin implements TabExecutor {
             cfg.send(p, "lobby-set");
             return;
         }
+        if (a.length >= 3 && a[1].equalsIgnoreCase("ffa")) {
             String which = a[2].toLowerCase();
             if (!which.equals("spawn") && !which.equals("exit")) {
                 cfg.send(p, "usage-set");
@@ -196,7 +197,7 @@ public final class PandaPvP extends JavaPlugin implements TabExecutor {
         } else if (a.length == 2 && (a[0].equalsIgnoreCase("kit") || a[0].equalsIgnoreCase("key"))) {
             if ("edit".startsWith(a[1].toLowerCase())) out.add("edit");
         } else if (admin && a[0].equalsIgnoreCase("set")) {
-            if (a.length == 2) for (String x : List.of("player", "ffa")) if (x.startsWith(a[1].toLowerCase())) out.add(x);
+            if (a.length == 2) for (String x : List.of("player", "ffa", "lobby")) if (x.startsWith(a[1].toLowerCase())) out.add(x);
             if (a.length == 3 && a[1].equalsIgnoreCase("player")) for (String x : List.of("1", "2")) if (x.startsWith(a[2])) out.add(x);
             if (a.length == 3 && a[1].equalsIgnoreCase("ffa")) for (String x : List.of("spawn", "exit")) if (x.startsWith(a[2].toLowerCase())) out.add(x);
         }
