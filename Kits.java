@@ -96,15 +96,28 @@ final class Kits {
         return out;
     }
 
+    /** 41 slots: 0-35 inventory, 36 boots, 37 leggings, 38 chestplate, 39 helmet, 40 offhand (Bukkit numbering). */
+    static final int SIZE = 41;
+
     ItemStack[] defaultLayout(String mode) {
-        ItemStack[] grid = new ItemStack[36];
+        ItemStack[] grid = new ItemStack[SIZE];
         for (Map.Entry<String, ItemStack> e : defaults(mode).entrySet()) {
-            try {
-                int slot = Integer.parseInt(e.getKey());
-                if (slot >= 0 && slot < 36) grid[slot] = e.getValue();
-            } catch (NumberFormatException ignored) {
-                // armor / offhand
+            int slot;
+            switch (e.getKey()) {
+                case "boots" -> slot = 36;
+                case "leggings" -> slot = 37;
+                case "chestplate" -> slot = 38;
+                case "helmet" -> slot = 39;
+                case "offhand" -> slot = 40;
+                default -> {
+                    try {
+                        slot = Integer.parseInt(e.getKey());
+                    } catch (NumberFormatException ex) {
+                        slot = -1;
+                    }
+                }
             }
+            if (slot >= 0 && slot < SIZE) grid[slot] = e.getValue();
         }
         return grid;
     }
@@ -117,12 +130,12 @@ final class Kits {
     ItemStack[] layout(UUID id, String mode) {
         ConfigurationSection s = players.y.getConfigurationSection("players." + id + ".kits." + mode);
         if (s == null) return defaultLayout(mode);
-        ItemStack[] grid = new ItemStack[36];
+        ItemStack[] grid = new ItemStack[SIZE];
         for (String key : s.getKeys(false)) {
             try {
                 int slot = Integer.parseInt(key);
                 ItemStack it = s.getItemStack(key);
-                if (slot >= 0 && slot < 36 && it != null) grid[slot] = it;
+                if (slot >= 0 && slot < SIZE && it != null) grid[slot] = it;
             } catch (NumberFormatException ignored) {
                 // ignore
             }
@@ -173,7 +186,7 @@ final class Kits {
         if (err != null) return err;
         String base = "players." + id + ".kits." + mode;
         players.y.set(base, null);
-        for (int i = 0; i < 36 && i < grid.length; i++) {
+        for (int i = 0; i < SIZE && i < grid.length; i++) {
             if (grid[i] != null && !grid[i].getType().isAir()) players.y.set(base + "." + i, grid[i]);
         }
         players.save();
@@ -185,18 +198,11 @@ final class Kits {
         players.save();
     }
 
-    /** Clear the player and give the kit: default armor + the saved (or default) layout. */
+    /** Clear the player and give the kit: the saved (or default) layout, armor and offhand included. */
     void apply(Player p, String mode) {
         PlayerInventory inv = p.getInventory();
         inv.clear();
-        Map<String, ItemStack> d = defaults(mode);
-        inv.setHelmet(d.get("helmet"));
-        inv.setChestplate(d.get("chestplate"));
-        inv.setLeggings(d.get("leggings"));
-        inv.setBoots(d.get("boots"));
-        ItemStack off = d.get("offhand");
-        if (off != null) inv.setItemInOffHand(off);
         ItemStack[] grid = layout(p.getUniqueId(), mode);
-        for (int i = 0; i < 36; i++) if (grid[i] != null) inv.setItem(i, grid[i].clone());
+        for (int i = 0; i < SIZE; i++) if (grid[i] != null) inv.setItem(i, grid[i].clone());
     }
 }
