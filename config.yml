@@ -73,7 +73,7 @@ gui:
 
 lobby-items:
   duel:
-    material: DIAMOND
+    material: DIAMOND_SWORD
     slot: 0
     name: "&b&lDUEL SELECTOR"
     lore:
