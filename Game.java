@@ -53,6 +53,14 @@ final class Game {
                 (float) s.getDouble("yaw"), (float) s.getDouble("pitch"));
     }
 
+    Store recovery() {
+        return recovery;
+    }
+
+    Store arenaStore() {
+        return arenaStore;
+    }
+
     // ───────────── state questions ─────────────
     boolean inWorld(Player p) {
         return p.getWorld().getName().equals(pl.getConfig().getString("world", "spawn_practice"));
@@ -160,6 +168,10 @@ final class Game {
             pl.cfg.send(p, "already-in-match");
             return;
         }
+        if (pl.ffa.has(id)) {
+            pl.cfg.send(p, "already-in-ffa");
+            return;
+        }
         if (queued.containsKey(id)) {
             pl.cfg.send(p, "already-queued");
             return;
@@ -173,7 +185,7 @@ final class Game {
         p.closeInventory();
         pl.items.giveQueue(p);
         pl.cfg.sound(p, "queue-join");
-        pl.cfg.send(p, "queue-joined", "%mode%", modeName(mode), "%waiting%", String.valueOf(waiting(mode)));
+        pl.cfg.send(p, "queue-joined", "%mode%", modeName(mode), "%waiting%", String.valueOf(waiting(mode)), "%fighting%", String.valueOf(playing(mode)));
         tryMatch(mode);
     }
 
@@ -263,6 +275,7 @@ final class Game {
             p.setExp(0f);
             pl.cfg.sound(p, "match-found");
             pl.cfg.send(p, "match-found", "%mode%", modeName(mode), "%opponent%", ps[1 - i].getName());
+            pl.boards.add(p);
         }
         final int countdown = Math.max(1, pl.getConfig().getInt("countdown", 5));
         final int duration = pl.getConfig().getInt("match-duration", 300);
@@ -285,6 +298,7 @@ final class Game {
                         return;
                     }
                     m.phase = Match.Phase.ACTIVE;
+                    m.activeSince = System.currentTimeMillis();
                     for (UUID id : List.of(m.a, m.b)) {
                         Player p = Bukkit.getPlayer(id);
                         if (p == null) continue;
