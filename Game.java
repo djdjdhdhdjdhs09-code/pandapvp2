@@ -295,49 +295,36 @@ final class Game {
             pl.cfg.send(p, "match-found", "%mode%", modeName(mode), "%opponent%", ps[1 - i].getName());
             pl.boards.add(p);
         }
-        final int countdown = Math.max(1, pl.getConfig().getInt("countdown", 5));
+        final int secs = Math.max(1, pl.getConfig().getInt("countdown.seconds", 5));
         final int duration = pl.getConfig().getInt("match-duration", 300);
+        m.countdown = new Countdown(pl, m, modeName(mode), secs, () -> beginFight(m, duration));
+        m.countdown.start();
+    }
+
+    /** The countdown is over: both players are unlocked, PvP is on and the duel timer starts. */
+    private void beginFight(Match m, int duration) {
+        if (m.phase != Match.Phase.COUNTDOWN) return;
+        m.phase = Match.Phase.ACTIVE;
+        m.activeSince = System.currentTimeMillis();
         m.task = new BukkitRunnable() {
-            int cd = countdown;
             int left = duration;
 
             @Override
             public void run() {
-                if (m.phase == Match.Phase.COUNTDOWN) {
-                    if (cd > 0) {
-                        for (UUID id : List.of(m.a, m.b)) {
-                            Player p = Bukkit.getPlayer(id);
-                            if (p == null) continue;
-                            pl.cfg.title(p, pl.cfg.first("countdown-title", "%seconds%", String.valueOf(cd)),
-                                    pl.cfg.first("countdown-subtitle", "%mode%", modeName(mode)));
-                            pl.cfg.sound(p, "countdown");
-                        }
-                        cd--;
-                        return;
-                    }
-                    m.phase = Match.Phase.ACTIVE;
-                    m.activeSince = System.currentTimeMillis();
-                    for (UUID id : List.of(m.a, m.b)) {
-                        Player p = Bukkit.getPlayer(id);
-                        if (p == null) continue;
-                        pl.cfg.title(p, pl.cfg.first("fight-title"), pl.cfg.first("fight-subtitle"));
-                        pl.cfg.sound(p, "fight");
-                    }
+                if (m.phase != Match.Phase.ACTIVE) {
+                    cancel();
                     return;
                 }
-                if (m.phase == Match.Phase.ACTIVE) {
-                    if (duration > 0 && --left <= 0) end(m, null, "timeout");
-                    return;
-                }
-                cancel();
+                if (duration > 0 && --left <= 0) end(m, null, "timeout");
             }
-        }.runTaskTimer(pl, 0L, 20L);
+        }.runTaskTimer(pl, 20L, 20L);
     }
 
     /** winner == null means a draw. */
     void end(Match m, UUID winner, String reason) {
         if (m.phase == Match.Phase.ENDED) return;
         m.phase = Match.Phase.ENDED;
+        if (m.countdown != null) m.countdown.stop();
         if (m.task != null) m.task.cancel();
         Player w = winner == null ? null : Bukkit.getPlayer(winner);
         UUID loserId = winner == null ? null : m.other(winner);
@@ -443,6 +430,7 @@ final class Game {
     /** Server stop or plugin disable: nobody stays in a half finished duel. */
     void shutdown() {
         for (Match m : new ArrayList<>(active)) {
+            if (m.countdown != null) m.countdown.stop();
             if (m.task != null) m.task.cancel();
             m.phase = Match.Phase.ENDED;
             for (UUID id : List.of(m.a, m.b)) {
