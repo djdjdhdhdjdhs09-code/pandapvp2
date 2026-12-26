@@ -6,7 +6,94 @@
 # The ONLY world where the lobby items are given and where /duel works.
 world: "spawn_practice"
 
-countdown: 5              # seconds before a match starts (nobody can move or fight)
+# ── Premium duel countdown (title + sound + actionbar + bossbar + particles) ──
+# Colors: & codes and hex (&#RRGGBB). %seconds% = seconds left, %mode% = mode name.
+# Sounds: namespaced key, empty = silent. Particle names: dust, flame, end_rod, explosion ...
+countdown:
+  seconds: 5              # seconds before a match starts (nobody can move, fight or touch anything)
+  title-times:
+    fade-in-ticks: 3
+    stay-ticks: 14
+    fade-out-ticks: 3
+  actionbar: "&c&lDUEL STARTING &8» &f%seconds% seconds"
+  bossbar:
+    enabled: true
+    title: "&c&lPANDA PVP &8| &fStarting in &e%seconds% &fseconds..."
+  # every second can be different; "default" is used for a second that is not listed
+  steps:
+    default:
+      title: "&c&l%seconds%"
+      subtitle: "&7%mode%"
+      sound: "minecraft:block.note_block.hat"
+      volume: 1.0
+      pitch: 1.0
+      bar-color: RED
+    5:
+      title: "&c&l5"
+      subtitle: "&7%mode%"
+      sound: "minecraft:block.note_block.bell"
+      pitch: 1.0
+      bar-color: RED
+    4:
+      title: "&c&l4"
+      subtitle: "&7Get ready"
+      sound: "minecraft:block.note_block.pling"
+      pitch: 0.9
+      bar-color: RED
+    3:
+      title: "&6&l3"
+      subtitle: "&7Get ready"
+      sound: "minecraft:block.note_block.bass"
+      pitch: 0.8
+      bar-color: YELLOW
+    2:
+      title: "&e&l2"
+      subtitle: "&7Stand ready"
+      sound: "minecraft:block.anvil.land"
+      volume: 0.6
+      pitch: 1.2
+      bar-color: YELLOW
+    1:
+      title: "&a&l1"
+      subtitle: "&eHere we go"
+      sound: "minecraft:block.note_block.chime"
+      pitch: 2.0
+      bar-color: GREEN
+  particles:
+    enabled: true          # false = no particles at all (best for weak servers)
+    dust:                  # a turning red ring around each player
+      enabled: true
+      type: dust
+      amount: 10
+      radius: 1.0
+      color: "FF0000"
+      size: 1.2
+    flame:
+      enabled: true
+      type: flame
+      amount: 2
+      spread: 0.35
+    end-rod:
+      enabled: true
+      type: end_rod
+      amount: 2
+      spread: 0.4
+  fight:
+    title: "&b&l⚔ FIGHT! ⚔"
+    subtitle: "&fThe battle has started!"
+    actionbar: "&b&l⚔ FIGHT! &7Good luck!"
+    sound: "minecraft:entity.ender_dragon.growl"
+    sound2: "minecraft:entity.player.levelup"
+    volume: 1.0
+    pitch: 1.0
+    explosion:
+      enabled: true
+      type: explosion
+      amount: 1
+    burst:
+      enabled: true
+      type: end_rod
+      amount: 30
 match-duration: 300       # seconds, 0 = no time limit (a timeout is a draw)
 end-delay-ticks: 0        # 0 = everybody goes to the lobby at once when a duel ends (60 = wait 3 seconds)
 queue-capacity: 10        # only used for the "Queue Load" percentage in the GUI
